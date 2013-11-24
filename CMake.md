@@ -74,7 +74,3 @@ message(FATA_ERROR "SOS!") # Output will be: "FATA_ERRORSOS!", no error report..
 include(sugar_fata_error) # include error will be reported
 sugar_fata_error(...) # function not found error will be reported
 ```
-
-#### TODO
-* includes with macro and foreach
-* naming `IT_IS_HEADER_GUARD_`, `_macro_internal_variable`, `__USED_FOR_STRING_COMPARE__`
