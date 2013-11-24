@@ -1,5 +1,8 @@
+### Whitespaces
 * no tabs
 * indenting 2 spaces
+
+### Naming
 * lower case for [commands](http://www.cmake.org/cmake/help/v2.8.11/cmake.html#section_Commands):
 ```cmake
 if(A)
