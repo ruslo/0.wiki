@@ -49,3 +49,32 @@ sugar_foo(sources "./sources")
     # sources - local variable
     # "./sources" - some directory
 ```
+
+### Libraries
+* all defined functions/macroses start with `<libname>_`, [example](https://github.com/ruslo/sugar/tree/master/cmake/utility)
+* no `message` command inside, only [wrappers](https://github.com/ruslo/sugar/tree/master/cmake/print)
+* one function/macro - one file
+* `<include-name>` equal `<function-name>`
+
+#### As the result:
+Include only what you need, check that included function is used by simple in-file search (and, of course, delete it if it's not). If you need to use `sugar_foo_boo` function, just include `sugar_foo_boo.cmake`:
+```cmake
+include(sugar_foo_boo) # load sugar_foo_boo.cmake file with sugar_foo_boo function
+sugar_foo_boo(some args) # use it
+```
+
+#### Note about wrappers:
+Probably some wrappers (like [sugar_fatal_error](https://github.com/ruslo/sugar/blob/master/cmake/print/sugar_fatal_error.cmake)) occupy more space than functionality it is wrapping (:
+The purpose of this functions is to make additional check.
+See the difference between this two misprints:
+```cmake
+message(FATA_ERROR "SOS!") # Output will be: "FATA_ERRORSOS!", no error report...
+```
+```cmake
+include(sugar_fata_error) # include error will be reported
+sugar_fata_error(...) # function not found error will be reported
+```
+
+#### TODO
+* includes with macro and foreach
+* naming `IT_IS_HEADER_GUARD_`, `_macro_internal_variable`, `__USED_FOR_STRING_COMPARE__`
