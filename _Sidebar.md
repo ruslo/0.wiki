@@ -1,6 +1,6 @@
 * [cmake](https://github.com/ruslo/0/wiki/CMake)
   * Notes
-    * [about strequal](https://github.com/ruslo/0/wiki/CMake-strequal)
+    * [About STREQUAL](https://github.com/ruslo/0/wiki/CMake-strequal)
   * Projects
     * [sugar](https://github.com/ruslo/sugar)
     * [polly](https://github.com/ruslo/polly)
