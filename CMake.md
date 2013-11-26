@@ -76,3 +76,6 @@ message(FATA_ERROR "SOS!") # Output will be: "FATA_ERRORSOS!", no error report..
 include(sugar_fata_error) # include error will be reported
 sugar_fata_error(...) # function not found error will be reported
 ```
+
+### More
+* [Notes](https://github.com/ruslo/0/wiki/CMake-strequal) about `if(STREQUAL `
