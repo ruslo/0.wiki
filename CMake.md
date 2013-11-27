@@ -50,6 +50,15 @@ sugar_foo(sources "./sources")
     # "./sources" - some directory
 ```
 
+### Pitfalls
+Usage of `if(${A} STREQUAL ${B})` is **not** recommended, see [this](http://stackoverflow.com/questions/19982340/cmake-compare-to-empty-string-with-strequal-failed). Preferable function is [string](http://www.cmake.org/cmake/help/v2.8.12/cmake.html#command%3astring):
+```cmake
+string(COMPARE EQUAL "${A}" "${B}" result)
+if(result)
+  message("...")
+endif()
+```
+
 ### Libraries
 * all defined functions/macroses start with `<libname>_`, [example](https://github.com/ruslo/sugar/tree/master/cmake/utility)
 * no `message` command inside, only [wrappers](https://github.com/ruslo/sugar/tree/master/cmake/print)
@@ -76,6 +85,3 @@ message(FATA_ERROR "SOS!") # Output will be: "FATA_ERRORSOS!", no error report..
 include(sugar_fata_error) # include error will be reported
 sugar_fata_error(...) # function not found error will be reported
 ```
-
-### More
-* [Notes](https://github.com/ruslo/0/wiki/CMake-strequal) about `if(STREQUAL `
