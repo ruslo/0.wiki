@@ -1,6 +1,27 @@
-### Whitespaces
+### Formatting
+
+* no space between command and `(`:
+```cmake
+# 'if' is not a keyword, it's a command, like 'execute_process'
+if(var1 EQUAL var2)
+  command(...)
+  command(...)
+endif()
+```
+
+* enclose path with double quotes:
+```cmake
+sugar_foo(sources "./sources")
+    # sources - local variable
+    # "./sources" - some directory
+```
+
+#### Whitespaces
 * no tabs
 * indenting 2 spaces
+
+#### Line Length
+* limited to 80 chars (exceptions: url, `include` command and header guards)
 
 ### Naming
 * lower case for [commands](http://www.cmake.org/cmake/help/v2.8.11/cmake.html#section_Commands):
@@ -33,21 +54,6 @@ macro(do_foo)
 endmacro()
 
 do_foo(...)
-```
-* no space between command and `(`:
-```cmake
-# 'if' is not a keyword, it's a command, like 'execute_process'
-if(var1 EQUAL var2)
-  command(...)
-  command(...)
-endif()
-```
-
-* enclose path with double quotes:
-```cmake
-sugar_foo(sources "./sources")
-    # sources - local variable
-    # "./sources" - some directory
 ```
 
 ### Pitfalls
