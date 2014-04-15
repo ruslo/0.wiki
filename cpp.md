@@ -1,0 +1,1 @@
+* Prefer `#if defined(SOMETHING)`, but not `#ifdef (SOMETHING)`
