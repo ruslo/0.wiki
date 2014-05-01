@@ -5,5 +5,7 @@
 * `.cpp` - **C** **P**-lus **P**-lus source file
 * `.tpp` - **T**-emplate instantiation C **P**-lus **P**-lus
 
+*Note*: [vimrc](https://github.com/ruslo/configs/blob/f83fa5c4205bb9ac5e79db91d6512a8a23beffff/vim/vimrc#L121)
+
 ### xxx
 * Prefer `#if defined(SOMETHING)`, but not `#ifdef (SOMETHING)`
