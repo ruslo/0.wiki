@@ -94,6 +94,6 @@ sugar_fata_error(...) # function not found error will be reported
 
 ### iOS detection
 ```cmake
-string(COMPARE EQUAL "${CMAKE_OSX_SYSROOT}" iphoneos is_ios)
+string(COMPARE EQUAL "${CMAKE_OSX_SYSROOT}" "iphoneos" is_ios)
 ```
 * https://github.com/ruslo/polly/blob/b133b96dee8746787857050d7689e06cd4031933/os/iphone.cmake#L14
