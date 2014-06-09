@@ -7,8 +7,10 @@
 
 *Note*: [vimrc](https://github.com/ruslo/configs/blob/f83fa5c4205bb9ac5e79db91d6512a8a23beffff/vim/vimrc#L121)
 
-### Compiler limitations
+### Compilers limitations
 #### MSVC 2013
+* Use `BOOST_NOEXEPT` instead of `noexcept`
+* http://wiki.apache.org/stdcxx/C++0xCompilerSupport
 
 ### xxx
 * Prefer `#if defined(SOMETHING)`, but not `#ifdef (SOMETHING)`
