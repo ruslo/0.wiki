@@ -11,6 +11,7 @@
 #### MSVC 2013
 * Use `BOOST_NOEXEPT` instead of `noexcept`
 * http://wiki.apache.org/stdcxx/C++0xCompilerSupport
+* http://msdn.microsoft.com/en-us/library/hh567368.aspx
 
 ### xxx
 * Prefer `#if defined(SOMETHING)`, but not `#ifdef (SOMETHING)`
