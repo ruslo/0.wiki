@@ -57,6 +57,9 @@ do_foo(...)
 ```
 
 ### Pitfalls
+
+#### STREQUAL
+
 Usage of `if(${A} STREQUAL ${B})` is **not** recommended, see [this](http://stackoverflow.com/questions/19982340/cmake-compare-to-empty-string-with-strequal-failed). Preferable function is [string](http://www.cmake.org/cmake/help/v2.8.12/cmake.html#command%3astring):
 ```cmake
 string(COMPARE EQUAL "${A}" "${B}" result)
@@ -64,6 +67,10 @@ if(result)
   message("...")
 endif()
 ```
+
+#### export(PACKAGE ...)
+
+Avoid modification of "global" space: http://www.cmake.org/Bug/view.php?id=14849
 
 ### Libraries
 * all defined functions/macroses start with `<libname>_`, [example](https://github.com/ruslo/sugar/tree/master/cmake/utility)
