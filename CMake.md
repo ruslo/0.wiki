@@ -70,7 +70,8 @@ endif()
 
 #### export(PACKAGE ...)
 
-Avoid modification of "global" space: http://www.cmake.org/Bug/view.php?id=14849
+* Avoid modification of "global" space: http://www.cmake.org/Bug/view.php?id=14849
+* http://www.cmake.org/cmake/help/v3.1/manual/cmake-packages.7.html#disabling-the-package-registry
 
 ### Libraries
 * all defined functions/macroses start with `<libname>_`, [example](https://github.com/ruslo/sugar/tree/master/cmake/utility)
