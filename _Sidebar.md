@@ -6,4 +6,4 @@
 * [C++](https://github.com/ruslo/0/wiki/cpp)
 
 **Other**
- * [google style guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
+ * [Google style guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
