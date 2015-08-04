@@ -74,6 +74,67 @@ it means that if CMake is installed to path with spaces this command will not be
 #### Line Length
 * limited to 80 chars (exceptions: url, `include` command and header guards)
 
+#### Indentation
+
+2 spaces is default indentation:
+```cmake
+command(...)
+command(...)
+if(...)
+  # +2 spaces
+  command(...)
+  if(...)
+    # +2 spaces
+  endif()
+endif()
+
+function(...)
+  # +2 spaces
+  command(...)
+endfunction()
+```
+
+Use 4 spaces for breaking long line:
+
+```cmake
+command(short line)
+```
+
+```cmake
+command(
+    # +4 spaces
+    long line arg1 arg2
+)
+```
+
+```cmake
+command(
+    # +4 spaces
+    very
+    long
+    line
+    arg1
+    arg2
+    arg3
+)
+```
+
+alternatively same line can be kept for name-value:
+```cmake
+command(
+    # +4 spaces
+    VALUE1 value1
+    VALUE2 value2
+    VALUE3 value3
+    # break long line with additional indentation
+    VALUE4
+        # +4 spaces
+        value4a
+        value4b
+        value4c
+)
+```
+
 ### Naming
 * lower case for [commands](http://www.cmake.org/cmake/help/v2.8.11/cmake.html#section_Commands):
 ```cmake
