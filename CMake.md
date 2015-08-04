@@ -9,12 +9,63 @@ if(var1 EQUAL var2)
 endif()
 ```
 
+#### Double quotes
+
 * enclose path with double quotes:
 ```cmake
 sugar_foo(sources "./sources")
     # sources - local variable
     # "./sources" - some directory
 ```
+Next code produce error `set_target_properties called with incorrect number of arguments`:
+```cmake
+set(x "")
+set_target_properties(foo PROPERTIES INCLUDE_DIRECTORIES ${x}) 
+```
+Works fine:
+```cmake
+set(x "")
+set_target_properties(foo PROPERTIES INCLUDE_DIRECTORIES "${x}")
+```
+
+```cmake
+file(WRITE "${A}/path/to/file/with spaces/in" "message") # quotes required
+file(WRITE "${A}/path/to/file/without-spaces/in" "message") # quotes not necessary but keep style the same
+```
+
+Note that quotes required for anything related to `configure_file`:
+```cmake
+# script.cmake.in
+file(WRITE ${filename} ${content})
+```
+
+```cmake
+set(filename "/path/with/spaces/A B C")
+set(content "a b c")
+configure_file(.../script.cmake.in .../script.cmake)
+execute_process(COMMAND ${CMAKE_COMMAND} -P .../script.cmake ...)
+```
+
+Result will be creation of file `/path/with/spaces/A` with content `BCabc`. Fix:
+```cmake
+# script.cmake.in
+file(WRITE "${filename}" "${content}")
+```
+or
+```cmake
+# script.cmake.in
+file(WRITE "@filename@" "@content@")
+```
+
+Quite the same happens in `install(CODE` command:
+```cmake
+install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E echo hello ...)")
+```
+content of `cmake_install.cmake` will be:
+```cmake
+execute_process(COMMAND /.../bin/cmake.exe -E echo hello ...) # no quotes!
+```
+it means that if CMake is installed to path with spaces this command will not be executed.
 
 #### Whitespaces
 * no tabs
@@ -73,7 +124,7 @@ endif()
 * Avoid modification of "global" space: http://www.cmake.org/Bug/view.php?id=14849
 * http://www.cmake.org/cmake/help/v3.1/manual/cmake-packages.7.html#disabling-the-package-registry
 
-### Libraries
+### Library of CMake extra modules
 * all defined functions/macroses start with `<libname>_`, [example](https://github.com/ruslo/sugar/tree/master/cmake/utility)
 * no `message` command inside, only [wrappers](https://github.com/ruslo/sugar/tree/master/cmake/print)
  * `<libname>_STATUS_PRINT` option control `message` output (default value is `ON`)
@@ -101,6 +152,14 @@ sugar_fata_error(...) # function not found error will be reported
 ```
 
 ### iOS detection
+```cmake
+if(IOS)
+  # iOS code
+endif()
+```
+
+or
+
 ```cmake
 string(COMPARE EQUAL "${CMAKE_OSX_SYSROOT}" "iphoneos" is_ios)
 ```
