@@ -167,6 +167,34 @@ endmacro()
 
 do_foo(...)
 ```
+* start internal variable's name with the `_` in macro and headers:
+```cmake
+macro(do_foo)
+  # command `macro` doesn't introducing new scope
+  # hence this `set` commands will pollute user's space
+  set(_value1 "...")
+  set(_value2 "...")
+  ...
+endmacro()
+```
+
+```cmake
+# MyModule.cmake
+# same for the header
+string(COMPARE EQUAL "${A}" "${B}" _is_equal)
+if(_is_equal)
+  ...
+endif()
+```
+
+```cmake
+# variable _is_equal not defined
+include(MyModule)
+# variable _is_equal defined
+```
+Example: [Qt4Macro.cmake](https://github.com/Kitware/CMake/blob/b583800203aea14aa03629bd27ad07d3f9440b17/Modules/Qt4Macros.cmake#L253), [OpenCVUtils](https://github.com/Itseez/opencv/blob/09b9b0fb9e9c9dd8c9e0d65705f8f19aa4c27f8a/cmake/OpenCVUtils.cmake#L205)
+
+**Note**: use functions when it's possible!
 
 ### Pitfalls
 
