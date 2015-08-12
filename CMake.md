@@ -192,9 +192,29 @@ endif()
 include(MyModule)
 # variable _is_equal defined
 ```
-Example: [Qt4Macro.cmake](https://github.com/Kitware/CMake/blob/b583800203aea14aa03629bd27ad07d3f9440b17/Modules/Qt4Macros.cmake#L253), [OpenCVUtils](https://github.com/Itseez/opencv/blob/09b9b0fb9e9c9dd8c9e0d65705f8f19aa4c27f8a/cmake/OpenCVUtils.cmake#L205)
+Example: [Qt4Macro.cmake](https://github.com/Kitware/CMake/blob/b583800203aea14aa03629bd27ad07d3f9440b17/Modules/Qt4Macros.cmake#L253), [OpenCVUtils.cmake](https://github.com/Itseez/opencv/blob/09b9b0fb9e9c9dd8c9e0d65705f8f19aa4c27f8a/cmake/OpenCVUtils.cmake#L205)
 
 **Note**: use functions when it's possible!
+
+* to prevent collisions guard variable name should match path to the module:
+```cmake
+# module flags/gcc.cmake from project Polly
+if(DEFINED POLLY_FLAGS_GCC_CMAKE_)
+  return()
+else()
+  set(POLLY_FLAGS_GCC_CMAKE_ 1)
+endif()
+```
+
+```cmake
+# module cmake/Hunter from project Hunter
+if(DEFINED HUNTER_CMAKE_HUNTER_)
+  return()
+else()
+  set(HUNTER_CMAKE_HUNTER_ 1)
+endif()
+```
+*Note*: inspired by [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.html) (see section `The #define Guard`)
 
 ### Pitfalls
 
